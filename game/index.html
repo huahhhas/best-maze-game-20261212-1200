@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — a maze of keys, sentries and gold light</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <span id="brand-lantern" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Labyrinth</h1>
+        <p id="level-name">Level 1 · The Gatehouse</p>
+      </div>
+    </div>
+    <dl id="stats">
+      <div class="stat"><dt>Time</dt><dd id="stat-time">0:00.0</dd></div>
+      <div class="stat"><dt>Par</dt><dd id="stat-par">0:45</dd></div>
+      <div class="stat"><dt>Steps</dt><dd id="stat-steps">0</dd></div>
+      <div class="stat"><dt>Gems</dt><dd id="stat-gems">0/0</dd></div>
+      <div class="stat"><dt>Key</dt><dd id="stat-key">—</dd></div>
+      <div class="stat"><dt>Score</dt><dd id="stat-score">0</dd></div>
+    </dl>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="880" height="580" aria-label="The maze. Use arrow keys or WASD to move, or click a corridor to walk there."></canvas>
+      <div id="dpad" aria-label="On-screen movement pad">
+        <span></span><button data-dir="up" type="button" aria-label="Move up">▲</button><span></span>
+        <button data-dir="left" type="button" aria-label="Move left">◀</button>
+        <button data-dir="down" type="button" aria-label="Move down">▼</button>
+        <button data-dir="right" type="button" aria-label="Move right">▶</button>
+      </div>
+      <div id="overlay">
+        <div id="overlay-card">
+          <p id="overlay-kicker">A maze of keys, sentries and gold light</p>
+          <h2 id="overlay-title">Lantern Labyrinth</h2>
+          <p id="overlay-body">Your lantern remembers every corridor you walk. Find the brass key,
+            slip past the sentry eyes, gather the teal gems, and reach the gold exit before par.</p>
+          <ul id="overlay-list">
+            <li><b>Move</b> Arrow keys / WASD, swipe, or click a corridor to walk there</li>
+            <li><b>C</b> drop a chalk mark &nbsp;·&nbsp; <b>H</b> compass hint (costs score)</li>
+            <li><b>R</b> restart level &nbsp;·&nbsp; <b>P</b> pause &nbsp;·&nbsp; <b>M</b> mute</li>
+          </ul>
+          <div id="overlay-stars" aria-hidden="true"></div>
+          <button id="overlay-button" type="button">Light the lantern</button>
+          <p id="overlay-foot">8 levels · the map fills as you explore · wrong turns cost time</p>
+        </div>
+      </div>
+      <div id="toast" role="status"></div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <h3>Explorer's map <span id="map-pct">0% charted</span></h3>
+        <canvas id="minimap" width="272" height="164" aria-label="Minimap that fills in as you explore"></canvas>
+        <p class="legend"><span class="dot dot-you"></span>you
+          <span class="dot dot-key"></span>key
+          <span class="dot dot-exit"></span>exit
+          <span class="dot dot-sentry"></span>sentry</p>
+      </section>
+
+      <section class="panel" id="quest-panel">
+        <h3>This level</h3>
+        <ul id="quests">
+          <li id="quest-key">Find the brass key</li>
+          <li id="quest-exit">Reach the gold exit</li>
+          <li id="quest-gems">Gather the teal gems</li>
+          <li id="quest-par">Beat par time</li>
+        </ul>
+      </section>
+
+      <section class="panel" id="tools-panel">
+        <h3>Tools</h3>
+        <div class="tool-row">
+          <button id="tool-chalk" type="button">Chalk mark <span id="chalk-count"></span><kbd>C</kbd></button>
+          <button id="tool-hint" type="button">Compass hint <span id="hint-count"></span><kbd>H</kbd></button>
+        </div>
+        <div class="tool-row">
+          <button id="tool-restart" type="button">Restart<kbd>R</kbd></button>
+          <button id="tool-pause" type="button">Pause<kbd>P</kbd></button>
+          <button id="tool-mute" type="button">Sound on<kbd>M</kbd></button>
+        </div>
+      </section>
+
+    </aside>
+  </main>
+
+  <footer id="foot">
+    <span>Arrows / WASD move · click to walk · C chalk · H hint · R restart · P pause</span>
+    <span id="foot-best"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
